@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -4 146 104" width="132">
+  <title>Missions</title>
+  <style>
+    @media(prefers-color-scheme:light){rect{fill:#fbe9f5}text{fill:#80104c}svg>path{stroke:#a9276c}}
+    @media(prefers-reduced-motion:no-preference){
+      .planet{animation:drift 5s ease-in-out infinite}
+      @keyframes drift{50%{transform:translateY(-5px)}}
+    }
+  </style>
+  <defs>
+    <radialGradient id="pink" cx=".25" cy=".25" r=".8">
+      <stop stop-color="#ffe2b6"/><stop offset=".48" stop-color="#ff8094"/><stop offset="1" stop-color="#702283"/>
+    </radialGradient>
+  </defs>
+  <rect width="136" height="96" rx="16" fill="#0c1030"/>
+  <path d="M22 30h6m-3-3v6m77-17h8m-4-4v8M93 55h3" stroke="#ffbad9"/>
+  <g class="planet">
+    <circle cx="68" cy="36" r="21" fill="url(#pink)"/>
+    <g transform="rotate(-22 68 36)" fill="none" stroke="#ffc8b7">
+      <path d="M48 30C-33 39 170 54 88 30" stroke-width="3"/>
+      <path d="M37 31C-22 45 147 53 104 32" opacity=".65"/>
+    </g>
+  </g>
+  <text x="68" y="81" fill="#ffc6dd" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="1.5">MISSIONS</text>
+</svg>

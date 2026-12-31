@@ -110,28 +110,38 @@ test('the landscape and compact sky show the same ranked language counts and upd
   assert.doesNotMatch(empty.readme, /languages-compact\.svg/);
 });
 
-test('groups the marquee skills in an accessible table, even without repository languages', () => {
-  const { readme, marquee, emblems } = render(template, profile());
+test('keeps the same grouped skills in both galaxy layouts, accessible text and marquee', () => {
+  const { readme, marquee, toolkit, compactToolkit } = render(template, profile());
   assert.match(readme, /src="\.\/assets\/tech-marquee\.svg"/);
-  const table = readme.match(/<table[^>]*>[\s\S]*?<\/table>/)?.[0];
-  assert.ok(table);
-  const rows = [...table.matchAll(/<th scope="row"[^>]*>(.*?)<\/th>\s*<td[^>]*>(.*?)<\/td>/g)];
-  assert.equal(rows.length, 5);
-  assert.match(rows[0][1], /Agentic AI/);
-  assert.match(rows[0][2], /LangGraph/);
-  assert.match(rows[1][2], /GitHub Actions/);
-  for (const [, category] of rows) {
-    const file = category.match(/src="\.\/assets\/([^"]+)"/)[1];
-    assert.match(emblems[file], /prefers-reduced-motion/);
-    assert.match(emblems[file], /prefers-color-scheme/);
+  assert.match(readme, /<a name="skills"><picture>\s*<source media="[^"]+" srcset="\.\/assets\/skills-compact\.svg"/);
+  const alt = readme.match(/src="\.\/assets\/skills\.svg" alt="([^"]+)"/)[1];
+  assert.match(alt, /Agentic AI: LangChain, LangGraph, LangSmith/);
+  assert.match(alt, /Cloud &amp; DevOps: .*GitHub Actions/);
+  const groups = alt.replaceAll('&amp;', '&').split('; ').map(row => row.split(': '));
+  assert.equal(groups.length, 5);
+  const listed = groups.flatMap(([, tools]) => tools.split(', '));
+  const labels = svg => [...svg.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(match => match[1].replaceAll('&amp;', '&'));
+  for (const scene of [toolkit, compactToolkit]) {
+    assert.deepEqual(labels(scene), groups.flatMap(([area, tools]) => [area, ...tools.split(', ')]));
+    assert.match(scene, /prefers-reduced-motion/);
+    assert.match(scene, /prefers-color-scheme/);
   }
-  const listed = [...table.matchAll(/<code>([^<]+)<\/code>/g)].map(match => match[1]);
-  const animated = [...marquee.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(match => match[1]);
-  assert.ok(listed.includes('LangChain') && listed.includes('GitHub Actions'));
-  assert.deepEqual(animated.sort(), listed.sort());
+  assert.deepEqual(labels(marquee), listed);
   assert.equal(new Set(listed).size, listed.length);
   assert.match(marquee, /prefers-reduced-motion/);
   assert.match(marquee, /prefers-color-scheme/);
+});
+
+test('keeps the planet links adjacent and in section order across profile refreshes', () => {
+  const { readme } = render(template, profile());
+  const planets = [...readme.matchAll(/<a href="#(\w+)"><picture>([\s\S]*?)<\/picture><\/a>/g)];
+  assert.deepEqual(planets.map(([, name]) => name), ['missions', 'stack', 'activity', 'connect']);
+  assert.ok(readme.includes(planets.map(([link]) => link).join('')));
+  for (const [, name, picture] of planets) {
+    assert.doesNotMatch(picture, /(^|>)\s+(<|$)/);
+    assert.ok(picture.includes(`src="./assets/${name}.svg"`));
+    assert.ok(picture.includes(`srcset="./assets/${name}-compact.svg"`));
+  }
 });
 
 test('keeps repository counts in Missions rather than the personal introduction', () => {

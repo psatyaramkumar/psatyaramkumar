@@ -1,5 +1,5 @@
 import { readFile, rm, writeFile } from 'node:fs/promises';
-import { contactButton, escape, galaxy, languageScene, projectCard, sectionHeading, skillEmblem, techMarquee } from './artwork.mjs';
+import { contactButton, escape, galaxy, languageScene, projectCard, sectionHeading, skillScene, techMarquee } from './artwork.mjs';
 
 const headings = ['Missions', 'Stack', 'Activity', 'Connect'];
 
@@ -11,23 +11,27 @@ const skills = [
   { area: 'Enterprise platforms', icon: 'platform', tools: ['SAP ABAP', 'ServiceNow'] }
 ];
 
-function skillTable() {
-  const emblems = {};
-  const rows = skills.map(({ area, icon, tools }, i) => {
-    const file = `skill-${icon}.svg`;
-    emblems[file] = skillEmblem(icon, i);
-    return `  <tr>
-    <th scope="row" align="center"><a name="skill-${icon}"><img src="./assets/${file}" width="60" alt="" /></a><br/>${escape(area)}</th>
-    <td align="left">${tools.map(tool => `<code>${escape(tool)}</code>`).join(' ')}</td>
-  </tr>`;
+// GitHub's profile sidebar appears at 768px, reducing the available README width.
+const planetSizes = [
+  { suffix: 'compact', width: 110, media: '(max-width: 363px)' },
+  { suffix: 'medium', width: 132, media: '(max-width: 459px), (min-width: 632px) and (max-width: 767.5px), (min-width: 916px) and (max-width: 1169px)' }
+];
+
+function navigation() {
+  const links = headings.map(title => {
+    const name = title.toLowerCase();
+    const sources = planetSizes.map(({ suffix, media }) =>
+      `<source media="${media}" srcset="./assets/${name}-${suffix}.svg" />`);
+    return `<a href="#${name}"><picture>${sources.join('')}<img src="./assets/${name}.svg" alt="${title}" /></picture></a>`;
   });
-  const table = `<table align="center">
-  <thead><tr><th scope="col" width="154">Focus area</th><th scope="col" width="511" align="left">Tools &amp; skills</th></tr></thead>
-  <tbody>
-${rows.join('\n')}
-  </tbody>
-</table>`;
-  return { table, emblems };
+  return `<p align="center">${links.join('')}</p>`;
+}
+
+function scenePicture(name, alt) {
+  return `<p align="center"><a name="${name}"><picture>
+  <source media="(max-width: 959px)" srcset="./assets/${name}-compact.svg" />
+  <img src="./assets/${name}.svg" alt="${escape(alt)}" />
+</picture></a></p>`;
 }
 
 const query = `query Profile($login: String!, $after: String, $first: Boolean!) {
@@ -109,10 +113,7 @@ function languagePanel(repos) {
   return {
     languages: languageScene(top),
     compactLanguages: languageScene(top, true),
-    stack: `<p align="center"><a name="languages"><picture>
-  <source media="(max-width: 959px)" srcset="./assets/languages-compact.svg" />
-  <img src="./assets/languages.svg" alt="Public projects per language: ${escape(summary)}" />
-</picture></a></p>`
+    stack: scenePicture('languages', `Public projects per language: ${summary}`)
   };
 }
 
@@ -197,7 +198,7 @@ export function render(template, user) {
     !repo.isFork && !repo.isArchived && repo.name.toLowerCase() !== user.login.toLowerCase()
   ).sort((a, b) => rank(a) - rank(b) || (b.pushedAt || '').localeCompare(a.pushedAt || ''));
   const { languages, compactLanguages, stack } = languagePanel(repos);
-  const { table, emblems } = skillTable();
+  const skillSummary = skills.map(({ area, tools }) => `${area}: ${tools.join(', ')}`).join('; ');
   const featured = repos.slice(0, 4);
   const topics = new Set(repos.flatMap(repo => repo.repositoryTopics.nodes.map(node => node.topic.name)));
   const topicLinks = [...topics].slice(0, 10).map(topic =>
@@ -211,13 +212,13 @@ export function render(template, user) {
   ].filter(Boolean).join(' &nbsp; &middot; &nbsp; ');
   const { snake, summary } = activityPanel(user.contributionsCollection.contributionCalendar.weeks);
   const sections = {
-    intro: user.bio ? `<p align="center">${escape(user.bio)}</p>` : '',
+    intro: user.bio ? `<p align="center">${escape(user.bio)}</p>\n\n${navigation()}` : navigation(),
     missions: repos.length
       ? `<p align="center">\n${featured.map((repo, i) => missionLink(repo, url, i)).join('\n')}\n</p>\n\n<p align="center">${stats}</p>`
       : '<p align="center">No public projects to feature yet.</p>',
-    stack: `<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated skills from the table below" /></a></p>
+    stack: `<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated overview of the skills below" /></a></p>
 
-${table}
+${scenePicture('skills', skillSummary)}
 
 ${stack}${topicLinks.length ? `\n\n<p align="center">Topics &nbsp; ${topicLinks.join(' &middot; ')}</p>` : ''}`,
     activity: `<p align="center"><a name="snake"><img src="./assets/snake.svg" width="720" alt="${summary}" /></a></p>`,
@@ -233,7 +234,8 @@ ${stack}${topicLinks.length ? `\n\n<p align="center">Topics &nbsp; ${topicLinks.
     readme = `${readme.slice(0, from + start.length)}\n${value}\n${readme.slice(to)}`;
   }
   return {
-    readme, languages, compactLanguages, emblems, marquee: techMarquee(skills.flatMap(group => group.tools)),
+    readme, languages, compactLanguages, toolkit: skillScene(skills), compactToolkit: skillScene(skills, true),
+    marquee: techMarquee(skills.flatMap(group => group.tools)),
     snake, cards: featured.map(projectCard)
   };
 }
@@ -248,11 +250,17 @@ export async function publish(user) {
   await writeFile('assets/linkedin.svg', contactButton('LinkedIn', 0));
   await writeFile('assets/email.svg', contactButton('Email', 2));
   await writeFile('assets/tech-marquee.svg', output.marquee);
-  for (const [file, svg] of Object.entries(output.emblems)) {
-    await writeFile(`assets/${file}`, svg);
-  }
+  await writeFile('assets/skills.svg', output.toolkit);
+  await writeFile('assets/skills-compact.svg', output.compactToolkit);
   for (const [index, title] of headings.entries()) {
-    await writeFile(`assets/heading-${title.toLowerCase()}.svg`, sectionHeading(title, index));
+    const name = title.toLowerCase();
+    await writeFile(`assets/heading-${name}.svg`, sectionHeading(title, index));
+    const planet = await readFile(`assets/${name}.svg`, 'utf8');
+    for (const { suffix, width } of planetSizes) {
+      const resized = planet.replace('width="180"', `width="${width}"`);
+      if (resized === planet) throw new Error(`Expected a 180px navigation planet: ${name}`);
+      await writeFile(`assets/${name}-${suffix}.svg`, resized);
+    }
   }
   for (const [name, svg] of [['languages', output.languages], ['languages-compact', output.compactLanguages]]) {
     if (svg) await writeFile(`assets/${name}.svg`, svg);

@@ -5,15 +5,8 @@
 <p align="center">I'm Satya, a software engineer working across agentic AI, cloud infrastructure and data engineering. I turn scattered data into reliable inputs, automate routine tasks, and design workflows that bring people in when judgment matters. I deploy these systems on AWS and Azure.</p>
 
 <!-- intro:start -->
-
+<p align="center"><a href="#missions"><picture><source media="(max-width: 363px)" srcset="./assets/missions-compact.svg" /><source media="(max-width: 459px), (min-width: 632px) and (max-width: 767.5px), (min-width: 916px) and (max-width: 1169px)" srcset="./assets/missions-medium.svg" /><img src="./assets/missions.svg" alt="Missions" /></picture></a><a href="#stack"><picture><source media="(max-width: 363px)" srcset="./assets/stack-compact.svg" /><source media="(max-width: 459px), (min-width: 632px) and (max-width: 767.5px), (min-width: 916px) and (max-width: 1169px)" srcset="./assets/stack-medium.svg" /><img src="./assets/stack.svg" alt="Stack" /></picture></a><a href="#activity"><picture><source media="(max-width: 363px)" srcset="./assets/activity-compact.svg" /><source media="(max-width: 459px), (min-width: 632px) and (max-width: 767.5px), (min-width: 916px) and (max-width: 1169px)" srcset="./assets/activity-medium.svg" /><img src="./assets/activity.svg" alt="Activity" /></picture></a><a href="#connect"><picture><source media="(max-width: 363px)" srcset="./assets/connect-compact.svg" /><source media="(max-width: 459px), (min-width: 632px) and (max-width: 767.5px), (min-width: 916px) and (max-width: 1169px)" srcset="./assets/connect-medium.svg" /><img src="./assets/connect.svg" alt="Connect" /></picture></a></p>
 <!-- intro:end -->
-
-<p align="center">
-  <a href="#missions"><img src="./assets/missions.svg" width="122" alt="Missions" /></a>
-  <a href="#stack"><img src="./assets/stack.svg" width="122" alt="Stack" /></a>
-  <a href="#activity"><img src="./assets/activity.svg" width="122" alt="Activity" /></a>
-  <a href="#connect"><img src="./assets/connect.svg" width="122" alt="Connect" /></a>
-</p>
 
 <h3 align="center"><a name="missions"><img src="./assets/heading-missions.svg" width="520" alt="Missions" /></a></h3>
 
@@ -31,33 +24,12 @@
 <h3 align="center"><a name="stack"><img src="./assets/heading-stack.svg" width="520" alt="Stack" /></a></h3>
 
 <!-- stack:start -->
-<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated skills from the table below" /></a></p>
+<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated overview of the skills below" /></a></p>
 
-<table align="center">
-  <thead><tr><th scope="col" width="154">Focus area</th><th scope="col" width="511" align="left">Tools &amp; skills</th></tr></thead>
-  <tbody>
-  <tr>
-    <th scope="row" align="center"><a name="skill-agent"><img src="./assets/skill-agent.svg" width="60" alt="" /></a><br/>Agentic AI</th>
-    <td align="left"><code>LangChain</code> <code>LangGraph</code> <code>LangSmith</code></td>
-  </tr>
-  <tr>
-    <th scope="row" align="center"><a name="skill-cloud"><img src="./assets/skill-cloud.svg" width="60" alt="" /></a><br/>Cloud &amp; DevOps</th>
-    <td align="left"><code>AWS</code> <code>Azure</code> <code>DevOps</code> <code>Terraform</code> <code>Docker</code> <code>Kubernetes</code> <code>Linux</code> <code>Git</code> <code>GitHub Actions</code></td>
-  </tr>
-  <tr>
-    <th scope="row" align="center"><a name="skill-data"><img src="./assets/skill-data.svg" width="60" alt="" /></a><br/>Data &amp; analytics</th>
-    <td align="left"><code>Python</code> <code>SQL</code> <code>MySQL</code> <code>PySpark</code> <code>Databricks</code> <code>Power BI</code></td>
-  </tr>
-  <tr>
-    <th scope="row" align="center"><a name="skill-code"><img src="./assets/skill-code.svg" width="60" alt="" /></a><br/>Apps &amp; APIs</th>
-    <td align="left"><code>C</code> <code>Java</code> <code>FastAPI</code> <code>Node.js</code> <code>React.js</code> <code>Flutter</code></td>
-  </tr>
-  <tr>
-    <th scope="row" align="center"><a name="skill-platform"><img src="./assets/skill-platform.svg" width="60" alt="" /></a><br/>Enterprise platforms</th>
-    <td align="left"><code>SAP ABAP</code> <code>ServiceNow</code></td>
-  </tr>
-  </tbody>
-</table>
+<p align="center"><a name="skills"><picture>
+  <source media="(max-width: 959px)" srcset="./assets/skills-compact.svg" />
+  <img src="./assets/skills.svg" alt="Agentic AI: LangChain, LangGraph, LangSmith; Cloud &amp; DevOps: AWS, Azure, DevOps, Terraform, Docker, Kubernetes, Linux, Git, GitHub Actions; Data &amp; analytics: Python, SQL, MySQL, PySpark, Databricks, Power BI; Apps &amp; APIs: C, Java, FastAPI, Node.js, React.js, Flutter; Enterprise platforms: SAP ABAP, ServiceNow" />
+</picture></a></p>
 
 <p align="center"><a name="languages"><picture>
   <source media="(max-width: 959px)" srcset="./assets/languages-compact.svg" />

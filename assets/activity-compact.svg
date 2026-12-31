@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -4 146 104" width="110">
+  <title>Activity</title>
+  <style>
+    @media(prefers-color-scheme:light){rect{fill:#eeeaff}text{fill:#422485}svg>path{stroke:#6f40ba}.orbit{fill:#8244bc}}
+    @media(prefers-reduced-motion:no-preference){
+      .orbit{transform-origin:68px 34px;animation:spin 9s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+    }
+  </style>
+  <defs>
+    <radialGradient id="rock" cx=".3" cy=".2" r=".8">
+      <stop stop-color="#f9edff"/><stop offset=".6" stop-color="#b299fa"/><stop offset="1" stop-color="#51369e"/>
+    </radialGradient>
+  </defs>
+  <rect width="136" height="96" rx="16" fill="#0c1030"/>
+  <path d="M23 22h8m-4-4v8m70 23h6m-3-3v6M107 15h3" stroke="#c3bcff"/>
+  <circle cx="68" cy="34" r="18" fill="url(#rock)"/>
+  <g fill="#513477" opacity=".3">
+    <circle cx="60" cy="27" r="4"/><circle cx="74" cy="39" r="5"/><circle cx="75" cy="24" r="2"/>
+  </g>
+  <circle cx="68" cy="34" r="26" fill="none" stroke="#9386ed" stroke-dasharray="1 4"/>
+  <circle class="orbit" cx="94" cy="34" r="4" fill="#f9dafa"/>
+  <text x="68" y="81" fill="#d1c4ff" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="1.5">ACTIVITY</text>
+</svg>

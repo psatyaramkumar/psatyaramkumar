@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -4 146 104" width="132">
+  <title>Stack</title>
+  <style>
+    @media(prefers-color-scheme:light){rect{fill:#ddf7ff}text{fill:#05475b}svg>path{stroke:#087893}}
+    @media(prefers-reduced-motion:no-preference){
+      .bands{animation:rotate 9s linear infinite}
+      @keyframes rotate{to{transform:translateX(-40px)}}
+    }
+  </style>
+  <defs>
+    <radialGradient id="ice" cx=".28" cy=".23" r=".8">
+      <stop stop-color="#affff8"/><stop offset=".52" stop-color="#29cdda"/><stop offset="1" stop-color="#23338e"/>
+    </radialGradient>
+    <clipPath id="planet"><circle cx="68" cy="34" r="22"/></clipPath>
+  </defs>
+  <rect width="136" height="96" rx="16" fill="#0c1030"/>
+  <path d="M27 48h8m-4-4v8m68-17h6m-3-3v6M40 16h3" stroke="#a6fbff"/>
+  <circle cx="68" cy="34" r="22" fill="url(#ice)"/>
+  <g clip-path="url(#planet)" transform="rotate(22 68 34)">
+    <path class="bands" d="M34 24q10 5 20 0t20 0t20 0t20 0t20 0M34 34q10 5 20 0t20 0t20 0t20 0t20 0M34 42q10 5 20 0t20 0t20 0t20 0t20 0" stroke="#dbffff" stroke-width="4" opacity=".4" fill="none"/>
+  </g>
+  <text x="68" y="81" fill="#90f8ff" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="1.5">STACK</text>
+</svg>

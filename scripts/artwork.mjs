@@ -166,31 +166,111 @@ const symbols = {
   platform: '<path d="M0-10 11-4 0 2-11-4ZM-11 1 0 7 11 1M-11 6 0 12 11 6"/>'
 };
 
-export function skillEmblem(icon, index) {
-  const tone = index % colors.length;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 -24 76 48" width="76" height="48">
-<style>
-  svg{color:${colors[tone]}}
-  @media(prefers-color-scheme:light){svg{color:${daylight[tone]}}}
-  @media(prefers-reduced-motion:no-preference){
-    .satellite{animation:orbit ${7 + index}s linear infinite}
-    @keyframes orbit{to{transform:rotate(360deg)}}
-    .star{animation:twinkle 3s ease-in-out infinite alternate}
-    @keyframes twinkle{to{opacity:.25}}
-  }
-</style>
+function skillEmblem(icon, index) {
+  return `<g transform="scale(.84)">
 <circle r="18" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-opacity=".45"/>
 <g transform="rotate(${index % 2 ? 24 : -24})">
   <ellipse rx="34" ry="20" fill="none" stroke="currentColor" stroke-dasharray="2 4" opacity=".7"/>
   <g transform="scale(1 .588)">
-    <g class="satellite"><ellipse cx="34" rx="3.5" ry="5" fill="currentColor"/></g>
+    <g class="satellite" style="animation-duration:${7 + index}s"><ellipse cx="34" rx="3.5" ry="5" fill="currentColor"/></g>
   </g>
 </g>
-<path class="star" d="M-29-20l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="currentColor"/>
+<path class="stars" d="M-29-20l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="currentColor"/>
 <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   ${symbols[icon]}
 </g>
-</svg>\n`;
+</g>`;
+}
+
+function skillBadges(tools, available) {
+  const widths = tools.map(tool => 20 + tool.length * 10);
+  const gap = 8;
+  const total = widths.reduce((sum, width) => sum + width + gap, 0);
+  const rows = Math.max(1, Math.ceil(total / (available + gap)));
+  const perRow = Math.ceil(tools.length / rows);
+  let x = 0;
+  let y = 0;
+  let inRow = 0;
+  const badges = tools.map((tool, i) => {
+    const natural = widths[i];
+    const width = Math.min(natural, available);
+    if (inRow === perRow || x + width > available) {
+      x = 0;
+      y += 38;
+      inRow = 0;
+    }
+    const fit = natural > available ? ` textLength="${width - 20}" lengthAdjust="spacingAndGlyphs"` : '';
+    const badge = `<g transform="translate(${x} ${y})">
+      <rect width="${width}" height="30" rx="9" fill="var(--sky)" fill-opacity=".85" stroke="currentColor" stroke-opacity=".4"/>
+      <text x="${width / 2}" y="20" text-anchor="middle"${fit}>${escape(tool)}</text>
+    </g>`;
+    x += width + gap;
+    inRow++;
+    return badge;
+  });
+  return { badges: badges.join('\n'), height: y + 30 };
+}
+
+export function skillScene(groups, compact = false) {
+  const width = compact ? 384 : 720;
+  const start = compact ? 18 : 264;
+  let bottom = 6;
+  const rows = groups.map(({ area, icon, tools }, i) => {
+    const { badges, height } = skillBadges(tools, width - start - 18);
+    const rowHeight = compact ? height + 76 : Math.max(78, height + 32);
+    const center = compact ? 30 : rowHeight / 2;
+    const row = `<g transform="translate(0 ${bottom})" class="tone${i % colors.length}">
+    ${i ? `<path d="M18 0H${width - 18}" stroke="currentColor" opacity=".23"/>` : ''}
+    <g transform="translate(44 ${center})">${skillEmblem(icon, i)}</g>
+    <text class="area" x="82" y="${center + 6}">${escape(area)}</text>
+    <g class="badges" transform="translate(${start} ${compact ? 58 : center - height / 2})">${badges}</g>
+  </g>`;
+    bottom += rowHeight;
+    return row;
+  });
+  return galaxy(width, bottom + 82, 'Technology stack', `<style>
+  ${colors.map((c, i) => `.tone${i}{color:${c}}`).join('')}
+  @media(prefers-color-scheme:light){${daylight.map((c, i) => `.tone${i}{color:${c}}`).join('')}}
+  .area{font-size:17px;font-weight:700;fill:currentColor}
+  .badges text{font:600 16px monospace}
+  .satellite{animation:orbit linear infinite}
+  .probe{animation:float 8s ease-in-out infinite alternate}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes float{to{transform:translate(14px,-8px)}}
+</style>
+<defs>
+  <linearGradient id="limb" x2="0" y2="1">
+    <stop stop-color="#c3fbff"/><stop offset=".08" stop-color="#37bfff"/>
+    <stop offset=".35" stop-color="#474ac2"/><stop offset="1" stop-color="#11143b"/>
+  </linearGradient>
+  <radialGradient id="dawn">
+    <stop stop-color="#fffbe3"/><stop offset=".15" stop-color="#ffbc91"/>
+    <stop offset=".5" stop-color="#ee76c7" stop-opacity=".44"/><stop offset="1" stop-color="#985fff" stop-opacity="0"/>
+  </radialGradient>
+  <g id="panel" stroke="#94e5ff" stroke-width=".8">
+    <rect width="28" height="14" rx="1" fill="#4354ad"/>
+    <path d="M7 0v14M14 0v14M21 0v14M0 7h28" opacity=".7"/>
+  </g>
+</defs>
+${rows.join('\n')}
+<g transform="translate(0 ${bottom})">
+  <g transform="scale(${width / 720} 1)">
+    <path d="M-8 79Q340-35 728 59" fill="none" stroke="#6cbfff" stroke-width="14" opacity=".15"/>
+    <path d="M-8 79Q340-35 728 59V88H-8Z" fill="url(#limb)" stroke="#baf9ff" stroke-width="2"/>
+    <path d="M-8 85Q340-29 728 65M72 79Q356-9 684 68" fill="none" stroke="#99dbff" stroke-dasharray="2 5 34 8" opacity=".55"/>
+    <ellipse class="stars" cx="468" cy="20" rx="168" ry="54" fill="url(#dawn)"/>
+    <path d="M350 20h236" stroke="#fff7db" opacity=".72"/>
+  </g>
+  <g transform="translate(${width * .19} 22) rotate(-14)">
+    <g class="probe">
+      <path d="M-20 0h40M0-8v-10" stroke="#9eaacd" stroke-width="3"/>
+      <use href="#panel" x="-42" y="-7"/><use href="#panel" x="14" y="-7"/>
+      <rect x="-9" y="-10" width="18" height="20" rx="4" fill="#ffe2a4" stroke="#ad663d"/>
+      <path d="M-8-19q8 12 16 0Z" fill="#b3d6ff" stroke="#6481bb"/>
+      <circle class="stars" r="3" fill="#fd637f"/>
+    </g>
+  </g>
+</g>`, 1);
 }
 
 export function techMarquee(skills) {
