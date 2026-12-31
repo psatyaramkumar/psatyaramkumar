@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 96" width="136" height="96">
+  <title>Connect</title>
+  <style>
+    @media(prefers-reduced-motion:no-preference){
+      .signal{transform-origin:68px 34px;animation:pulse 3s ease-out infinite}
+      @keyframes pulse{from{transform:scale(.65)}to{transform:scale(1.2);opacity:0}}
+    }
+  </style>
+  <defs>
+    <radialGradient id="sun" cx=".4" cy=".3" r=".7">
+      <stop stop-color="#fffdd3"/><stop offset=".65" stop-color="#ffc24c"/><stop offset="1" stop-color="#ff734e"/>
+    </radialGradient>
+  </defs>
+  <rect width="136" height="96" rx="16" fill="#0c1030"/>
+  <path d="M31 40h6m-3-3v6m63-21h8m-4-4v8M25 17h3" stroke="#ffdf90"/>
+  <g fill="none" stroke="#ffa955">
+    <circle class="signal" cx="68" cy="34" r="26"/>
+    <circle class="signal" style="animation-delay:-1.5s" cx="68" cy="34" r="23"/>
+  </g>
+  <circle cx="68" cy="34" r="17" fill="url(#sun)"/>
+  <text x="68" y="81" fill="#ffde97" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="1.5">CONNECT</text>
+</svg>
