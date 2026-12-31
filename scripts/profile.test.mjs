@@ -110,11 +110,22 @@ test('the landscape and compact sky show the same ranked language counts and upd
   assert.doesNotMatch(empty.readme, /languages-compact\.svg/);
 });
 
-test('shows the same skills in the marquee and readable stack, even without repository languages', () => {
-  const { readme, marquee } = render(template, profile());
+test('groups the marquee skills in an accessible table, even without repository languages', () => {
+  const { readme, marquee, emblems } = render(template, profile());
   assert.match(readme, /src="\.\/assets\/tech-marquee\.svg"/);
-  const stack = readme.split('<!-- stack:start -->')[1].split('<!-- stack:end -->')[0];
-  const listed = [...stack.matchAll(/<strong>[^<]+<\/strong><br ?\/>([^<]+)<\/p>/g)].flatMap(match => match[1].split(' · '));
+  const table = readme.match(/<table[^>]*>[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table);
+  const rows = [...table.matchAll(/<th scope="row"[^>]*>(.*?)<\/th>\s*<td[^>]*>(.*?)<\/td>/g)];
+  assert.equal(rows.length, 5);
+  assert.match(rows[0][1], /Agentic AI/);
+  assert.match(rows[0][2], /LangGraph/);
+  assert.match(rows[1][2], /GitHub Actions/);
+  for (const [, category] of rows) {
+    const file = category.match(/src="\.\/assets\/([^"]+)"/)[1];
+    assert.match(emblems[file], /prefers-reduced-motion/);
+    assert.match(emblems[file], /prefers-color-scheme/);
+  }
+  const listed = [...table.matchAll(/<code>([^<]+)<\/code>/g)].map(match => match[1]);
   const animated = [...marquee.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(match => match[1]);
   assert.ok(listed.includes('LangChain') && listed.includes('GitHub Actions'));
   assert.deepEqual(animated.sort(), listed.sort());

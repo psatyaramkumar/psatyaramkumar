@@ -1,15 +1,34 @@
 import { readFile, rm, writeFile } from 'node:fs/promises';
-import { contactButton, escape, galaxy, languageScene, projectCard, sectionHeading, techMarquee } from './artwork.mjs';
+import { contactButton, escape, galaxy, languageScene, projectCard, sectionHeading, skillEmblem, techMarquee } from './artwork.mjs';
 
 const headings = ['Missions', 'Stack', 'Activity', 'Connect'];
 
-const skills = {
-  'Agentic AI': ['LangChain', 'LangGraph', 'LangSmith'],
-  'Cloud & DevOps': ['AWS', 'Azure', 'DevOps', 'Terraform', 'Docker', 'Kubernetes', 'Linux', 'Git', 'GitHub Actions'],
-  'Data engineering & analytics': ['Python', 'SQL', 'MySQL', 'PySpark', 'Databricks', 'Power BI'],
-  'Application development': ['C', 'Java', 'FastAPI', 'Node.js', 'React.js', 'Flutter'],
-  'Enterprise platforms': ['SAP ABAP', 'ServiceNow']
-};
+const skills = [
+  { area: 'Agentic AI', icon: 'agent', tools: ['LangChain', 'LangGraph', 'LangSmith'] },
+  { area: 'Cloud & DevOps', icon: 'cloud', tools: ['AWS', 'Azure', 'DevOps', 'Terraform', 'Docker', 'Kubernetes', 'Linux', 'Git', 'GitHub Actions'] },
+  { area: 'Data & analytics', icon: 'data', tools: ['Python', 'SQL', 'MySQL', 'PySpark', 'Databricks', 'Power BI'] },
+  { area: 'Apps & APIs', icon: 'code', tools: ['C', 'Java', 'FastAPI', 'Node.js', 'React.js', 'Flutter'] },
+  { area: 'Enterprise platforms', icon: 'platform', tools: ['SAP ABAP', 'ServiceNow'] }
+];
+
+function skillTable() {
+  const emblems = {};
+  const rows = skills.map(({ area, icon, tools }, i) => {
+    const file = `skill-${icon}.svg`;
+    emblems[file] = skillEmblem(icon, i);
+    return `  <tr>
+    <th scope="row" align="center"><a name="skill-${icon}"><img src="./assets/${file}" width="60" alt="" /></a><br/>${escape(area)}</th>
+    <td align="left">${tools.map(tool => `<code>${escape(tool)}</code>`).join(' ')}</td>
+  </tr>`;
+  });
+  const table = `<table align="center">
+  <thead><tr><th scope="col" width="154">Focus area</th><th scope="col" width="511" align="left">Tools &amp; skills</th></tr></thead>
+  <tbody>
+${rows.join('\n')}
+  </tbody>
+</table>`;
+  return { table, emblems };
+}
 
 const query = `query Profile($login: String!, $after: String, $first: Boolean!) {
   user(login: $login) {
@@ -178,9 +197,7 @@ export function render(template, user) {
     !repo.isFork && !repo.isArchived && repo.name.toLowerCase() !== user.login.toLowerCase()
   ).sort((a, b) => rank(a) - rank(b) || (b.pushedAt || '').localeCompare(a.pushedAt || ''));
   const { languages, compactLanguages, stack } = languagePanel(repos);
-  const toolkit = Object.entries(skills).map(([group, tools]) =>
-    `<p align="center"><strong>${escape(group)}</strong><br/>${tools.map(escape).join(' · ')}</p>`
-  ).join('\n');
+  const { table, emblems } = skillTable();
   const featured = repos.slice(0, 4);
   const topics = new Set(repos.flatMap(repo => repo.repositoryTopics.nodes.map(node => node.topic.name)));
   const topicLinks = [...topics].slice(0, 10).map(topic =>
@@ -198,9 +215,9 @@ export function render(template, user) {
     missions: repos.length
       ? `<p align="center">\n${featured.map((repo, i) => missionLink(repo, url, i)).join('\n')}\n</p>\n\n<p align="center">${stats}</p>`
       : '<p align="center">No public projects to feature yet.</p>',
-    stack: `<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated skills listed below" /></a></p>
+    stack: `<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated skills from the table below" /></a></p>
 
-${toolkit}
+${table}
 
 ${stack}${topicLinks.length ? `\n\n<p align="center">Topics &nbsp; ${topicLinks.join(' &middot; ')}</p>` : ''}`,
     activity: `<p align="center"><a name="snake"><img src="./assets/snake.svg" width="720" alt="${summary}" /></a></p>`,
@@ -216,7 +233,7 @@ ${stack}${topicLinks.length ? `\n\n<p align="center">Topics &nbsp; ${topicLinks.
     readme = `${readme.slice(0, from + start.length)}\n${value}\n${readme.slice(to)}`;
   }
   return {
-    readme, languages, compactLanguages, marquee: techMarquee(Object.values(skills).flat()),
+    readme, languages, compactLanguages, emblems, marquee: techMarquee(skills.flatMap(group => group.tools)),
     snake, cards: featured.map(projectCard)
   };
 }
@@ -231,6 +248,9 @@ export async function publish(user) {
   await writeFile('assets/linkedin.svg', contactButton('LinkedIn', 0));
   await writeFile('assets/email.svg', contactButton('Email', 2));
   await writeFile('assets/tech-marquee.svg', output.marquee);
+  for (const [file, svg] of Object.entries(output.emblems)) {
+    await writeFile(`assets/${file}`, svg);
+  }
   for (const [index, title] of headings.entries()) {
     await writeFile(`assets/heading-${title.toLowerCase()}.svg`, sectionHeading(title, index));
   }

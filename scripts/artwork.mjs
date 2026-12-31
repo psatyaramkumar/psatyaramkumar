@@ -158,6 +158,41 @@ export function languageScene(entries, compact = false) {
 ${items.join('\n')}`);
 }
 
+const symbols = {
+  agent: '<path d="M0-9 9 6H-9ZM0-9V1L9 6M0 1-9 6"/><g fill="currentColor"><circle cy="-9" r="2"/><circle cx="9" cy="6" r="2"/><circle cx="-9" cy="6" r="2"/></g>',
+  cloud: '<path d="M-6 6a5 5 0 0 1-1-10 7 7 0 0 1 13 0 5 5 0 0 1 0 10Z"/>',
+  data: '<ellipse cy="-7" rx="8" ry="3"/><path d="M-8-7V7a8 3 0 0 0 16 0V-7M-8 0a8 3 0 0 0 16 0"/>',
+  code: '<path d="m-6-5-5 5 5 5M6-5l5 5-5 5M2-8-2 8"/>',
+  platform: '<path d="M0-10 11-4 0 2-11-4ZM-11 1 0 7 11 1M-11 6 0 12 11 6"/>'
+};
+
+export function skillEmblem(icon, index) {
+  const tone = index % colors.length;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38 -24 76 48" width="76" height="48">
+<style>
+  svg{color:${colors[tone]}}
+  @media(prefers-color-scheme:light){svg{color:${daylight[tone]}}}
+  @media(prefers-reduced-motion:no-preference){
+    .satellite{animation:orbit ${7 + index}s linear infinite}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    .star{animation:twinkle 3s ease-in-out infinite alternate}
+    @keyframes twinkle{to{opacity:.25}}
+  }
+</style>
+<circle r="18" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-opacity=".45"/>
+<g transform="rotate(${index % 2 ? 24 : -24})">
+  <ellipse rx="34" ry="20" fill="none" stroke="currentColor" stroke-dasharray="2 4" opacity=".7"/>
+  <g transform="scale(1 .588)">
+    <g class="satellite"><ellipse cx="34" rx="3.5" ry="5" fill="currentColor"/></g>
+  </g>
+</g>
+<path class="star" d="M-29-20l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="currentColor"/>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  ${symbols[icon]}
+</g>
+</svg>\n`;
+}
+
 export function techMarquee(skills) {
   const split = Math.ceil(skills.length / 2);
   const tracks = [skills.slice(0, split), skills.slice(split)].map((items, row) => {

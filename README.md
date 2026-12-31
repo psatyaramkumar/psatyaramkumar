@@ -31,13 +31,33 @@
 <h3 align="center"><a name="stack"><img src="./assets/heading-stack.svg" width="520" alt="Stack" /></a></h3>
 
 <!-- stack:start -->
-<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated skills listed below" /></a></p>
+<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated skills from the table below" /></a></p>
 
-<p align="center"><strong>Agentic AI</strong><br/>LangChain · LangGraph · LangSmith</p>
-<p align="center"><strong>Cloud &amp; DevOps</strong><br/>AWS · Azure · DevOps · Terraform · Docker · Kubernetes · Linux · Git · GitHub Actions</p>
-<p align="center"><strong>Data engineering &amp; analytics</strong><br/>Python · SQL · MySQL · PySpark · Databricks · Power BI</p>
-<p align="center"><strong>Application development</strong><br/>C · Java · FastAPI · Node.js · React.js · Flutter</p>
-<p align="center"><strong>Enterprise platforms</strong><br/>SAP ABAP · ServiceNow</p>
+<table align="center">
+  <thead><tr><th scope="col" width="154">Focus area</th><th scope="col" width="511" align="left">Tools &amp; skills</th></tr></thead>
+  <tbody>
+  <tr>
+    <th scope="row" align="center"><a name="skill-agent"><img src="./assets/skill-agent.svg" width="60" alt="" /></a><br/>Agentic AI</th>
+    <td align="left"><code>LangChain</code> <code>LangGraph</code> <code>LangSmith</code></td>
+  </tr>
+  <tr>
+    <th scope="row" align="center"><a name="skill-cloud"><img src="./assets/skill-cloud.svg" width="60" alt="" /></a><br/>Cloud &amp; DevOps</th>
+    <td align="left"><code>AWS</code> <code>Azure</code> <code>DevOps</code> <code>Terraform</code> <code>Docker</code> <code>Kubernetes</code> <code>Linux</code> <code>Git</code> <code>GitHub Actions</code></td>
+  </tr>
+  <tr>
+    <th scope="row" align="center"><a name="skill-data"><img src="./assets/skill-data.svg" width="60" alt="" /></a><br/>Data &amp; analytics</th>
+    <td align="left"><code>Python</code> <code>SQL</code> <code>MySQL</code> <code>PySpark</code> <code>Databricks</code> <code>Power BI</code></td>
+  </tr>
+  <tr>
+    <th scope="row" align="center"><a name="skill-code"><img src="./assets/skill-code.svg" width="60" alt="" /></a><br/>Apps &amp; APIs</th>
+    <td align="left"><code>C</code> <code>Java</code> <code>FastAPI</code> <code>Node.js</code> <code>React.js</code> <code>Flutter</code></td>
+  </tr>
+  <tr>
+    <th scope="row" align="center"><a name="skill-platform"><img src="./assets/skill-platform.svg" width="60" alt="" /></a><br/>Enterprise platforms</th>
+    <td align="left"><code>SAP ABAP</code> <code>ServiceNow</code></td>
+  </tr>
+  </tbody>
+</table>
 
 <p align="center"><a name="languages"><picture>
   <source media="(max-width: 959px)" srcset="./assets/languages-compact.svg" />
