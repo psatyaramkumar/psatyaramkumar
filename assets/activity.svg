@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 96" width="136" height="96">
   <title>Activity</title>
   <style>
+    @media(prefers-color-scheme:light){rect{fill:#eeeaff}text{fill:#422485}svg>path{stroke:#6f40ba}.orbit{fill:#8244bc}}
     @media(prefers-reduced-motion:no-preference){
       .orbit{transform-origin:68px 34px;animation:spin 9s linear infinite}
       @keyframes spin{to{transform:rotate(360deg)}}

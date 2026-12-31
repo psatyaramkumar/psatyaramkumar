@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 104" width="520" height="104">
+<title>Technology toolkit</title>
+<style>
+  svg{--sky:#0b1030;--ink:#f6f8ff;--muted:#c6cfef;--accent:#73ecff;--track:#283158;--fog:#794fed}
+  @media(prefers-color-scheme:light){
+    svg{--sky:#f1f5ff;--ink:#111c46;--muted:#36456e;--accent:#00647d;--track:#cdd8f1;--fog:#997bff}
+  }
+  text{font-family:'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+  .label{font-family:monospace;letter-spacing:1px;fill:var(--accent);font-weight:bold}
+  .muted{fill:var(--muted)}
+  .stars{animation:shimmer 4s ease-in-out infinite alternate}
+  .nebula{animation:drift 12s ease-in-out infinite alternate}
+  @keyframes shimmer{from{opacity:.28}to{opacity:.8}}
+  @keyframes drift{to{transform:translate(-12%,8%)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+  <radialGradient id="cloud">
+    <stop stop-color="var(--fog)" stop-opacity=".27"/>
+    <stop offset="1" stop-color="var(--fog)" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="stars" width="131" height="79" patternUnits="userSpaceOnUse">
+    <g fill="var(--accent)">
+      <circle cx="12" cy="11" r=".8"/><circle cx="52" cy="67" r=".9"/>
+      <circle cx="70" cy="34" r=".6"/><circle cx="113" cy="22" r="1"/>
+      <path d="M98 51l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+    </g>
+  </pattern>
+  <clipPath id="frame"><rect width="100%" height="100%" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="100%" height="100%" fill="var(--sky)"/>
+  <ellipse class="nebula" cx="87%" cy="33%" rx="57%" ry="90%" fill="url(#cloud)"/>
+  <rect class="stars" width="100%" height="100%" fill="url(#stars)"/>
+  <style>
+  .scroll{animation:scroll linear infinite}
+  .scroll text{font:600 17px monospace}
+  @keyframes scroll{to{transform:translateX(var(--shift))}}
+</style>
+<g transform="translate(10 11)">
+  <g class="scroll" style="--shift:-1710px;animation-duration:37.17391304347826s;animation-direction:normal">
+    <g id="track-0"><g transform="translate(0 0)">
+      <rect width="141" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#73ecff"/>
+      <text x="28" y="24">LangChain</text>
+    </g>
+<g transform="translate(151 0)">
+      <rect width="141" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ceb0ff"/>
+      <text x="28" y="24">LangGraph</text>
+    </g>
+<g transform="translate(302 0)">
+      <rect width="141" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ff9bc9"/>
+      <text x="28" y="24">LangSmith</text>
+    </g>
+<g transform="translate(453 0)">
+      <rect width="75" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ffda87"/>
+      <text x="28" y="24">AWS</text>
+    </g>
+<g transform="translate(538 0)">
+      <rect width="97" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#73ecff"/>
+      <text x="28" y="24">Azure</text>
+    </g>
+<g transform="translate(645 0)">
+      <rect width="108" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ceb0ff"/>
+      <text x="28" y="24">DevOps</text>
+    </g>
+<g transform="translate(763 0)">
+      <rect width="141" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ff9bc9"/>
+      <text x="28" y="24">Terraform</text>
+    </g>
+<g transform="translate(914 0)">
+      <rect width="108" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ffda87"/>
+      <text x="28" y="24">Docker</text>
+    </g>
+<g transform="translate(1032 0)">
+      <rect width="152" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#73ecff"/>
+      <text x="28" y="24">Kubernetes</text>
+    </g>
+<g transform="translate(1194 0)">
+      <rect width="97" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ceb0ff"/>
+      <text x="28" y="24">Linux</text>
+    </g>
+<g transform="translate(1301 0)">
+      <rect width="75" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ff9bc9"/>
+      <text x="28" y="24">Git</text>
+    </g>
+<g transform="translate(1386 0)">
+      <rect width="196" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ffda87"/>
+      <text x="28" y="24">GitHub Actions</text>
+    </g>
+<g transform="translate(1592 0)">
+      <rect width="108" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#73ecff"/>
+      <text x="28" y="24">Python</text>
+    </g></g>
+    <use href="#track-0" x="1710"/>
+  </g>
+</g>
+<g transform="translate(10 57)">
+  <g class="scroll" style="--shift:-1611px;animation-duration:35.02173913043478s;animation-direction:reverse">
+    <g id="track-1"><g transform="translate(0 0)">
+      <rect width="75" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#73ecff"/>
+      <text x="28" y="24">SQL</text>
+    </g>
+<g transform="translate(85 0)">
+      <rect width="97" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ceb0ff"/>
+      <text x="28" y="24">MySQL</text>
+    </g>
+<g transform="translate(192 0)">
+      <rect width="119" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ff9bc9"/>
+      <text x="28" y="24">PySpark</text>
+    </g>
+<g transform="translate(321 0)">
+      <rect width="152" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ffda87"/>
+      <text x="28" y="24">Databricks</text>
+    </g>
+<g transform="translate(483 0)">
+      <rect width="130" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#73ecff"/>
+      <text x="28" y="24">Power BI</text>
+    </g>
+<g transform="translate(623 0)">
+      <rect width="53" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ceb0ff"/>
+      <text x="28" y="24">C</text>
+    </g>
+<g transform="translate(686 0)">
+      <rect width="86" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ff9bc9"/>
+      <text x="28" y="24">Java</text>
+    </g>
+<g transform="translate(782 0)">
+      <rect width="119" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ffda87"/>
+      <text x="28" y="24">FastAPI</text>
+    </g>
+<g transform="translate(911 0)">
+      <rect width="119" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#73ecff"/>
+      <text x="28" y="24">Node.js</text>
+    </g>
+<g transform="translate(1040 0)">
+      <rect width="130" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ceb0ff"/>
+      <text x="28" y="24">React.js</text>
+    </g>
+<g transform="translate(1180 0)">
+      <rect width="119" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ff9bc9"/>
+      <text x="28" y="24">Flutter</text>
+    </g>
+<g transform="translate(1309 0)">
+      <rect width="130" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#ffda87"/>
+      <text x="28" y="24">SAP ABAP</text>
+    </g>
+<g transform="translate(1449 0)">
+      <rect width="152" height="36" rx="18" fill="var(--sky)" stroke="var(--accent)" stroke-opacity=".55"/>
+      <circle cx="16" cy="18" r="4" fill="#73ecff"/>
+      <text x="28" y="24">ServiceNow</text>
+    </g></g>
+    <use href="#track-1" x="1611"/>
+  </g>
+</g>
+</g>
+<rect x=".5" y=".5" width="519" height="103" rx="16" fill="none" stroke="var(--accent)" opacity=".28"/>
+</svg>

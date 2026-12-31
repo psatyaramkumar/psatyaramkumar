@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 96" width="136" height="96">
   <title>Stack</title>
   <style>
+    @media(prefers-color-scheme:light){rect{fill:#ddf7ff}text{fill:#05475b}svg>path{stroke:#087893}}
     @media(prefers-reduced-motion:no-preference){
       .bands{animation:rotate 9s linear infinite}
       @keyframes rotate{to{transform:translateX(-40px)}}

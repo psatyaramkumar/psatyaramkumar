@@ -30,9 +30,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish changed sections and charts
         run: |
-          git add README.md assets/snake.svg
-          if [ -f assets/languages.svg ]; then git add assets/languages.svg; fi
-          git add -u -- assets/
+          git add -- README.md assets/
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

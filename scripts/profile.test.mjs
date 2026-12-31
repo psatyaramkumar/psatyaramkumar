@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadProfile, render } from './profile.mjs';
+import { contactButton } from './artwork.mjs';
 
 const template = ['intro', 'missions', 'stack', 'activity', 'connect']
   .map(key => `<!-- ${key}:start -->\nold\n<!-- ${key}:end -->`).join('\n');
 
 function repo(name, overrides = {}) {
   return {
-    name, description: null, primaryLanguage: { name: 'Ruby' },
+    name, description: null, languages: { nodes: [{ name: 'Ruby' }] },
     stargazerCount: 4, pushedAt: '2025-05-13T00:00:00Z', repositoryTopics: { nodes: [] },
     ...overrides
   };
@@ -29,13 +30,16 @@ function profile(repos = []) {
 test('features owned pins first, then recent projects, without forks, archives or the profile', () => {
   const user = profile([
     repo('Luna'), repo('fork', { isFork: true }), repo('archive', { isArchived: true }),
-    repo('recent'), repo('older', { pushedAt: null, primaryLanguage: null }),
+    repo('recent'), repo('older', { pushedAt: null, languages: { nodes: [] } }),
     repo('pinned', { pushedAt: '2020-01-02T00:00:00Z' }), repo('more'), repo('last')
   ]);
   user.pinnedItems.nodes = [{ nameWithOwner: 'other/recent' }, { nameWithOwner: 'luna/pinned' }];
-  const { readme, snake, languages } = render(template, user);
-  assert.deepEqual([...readme.matchAll(/<summary>.*?<b>(.*?)<\/b>/g)].map(m => m[1]),
+  const { readme, snake, languages, cards } = render(template, user);
+  assert.deepEqual([...readme.matchAll(/href="https:\/\/github.com\/luna\/([^"]+)"><img/g)].map(m => m[1]),
     ['pinned', 'recent', 'more', 'last']);
+  assert.doesNotMatch(readme, /<details/);
+  assert.match(cards[0], /pinned/);
+  assert.match(cards[1], /recent/);
   assert.match(readme, /20 stars/);
   assert.match(readme, /Ruby.*4/);
   assert.match(readme, /5 contributions/);
@@ -47,7 +51,7 @@ test('features owned pins first, then recent projects, without forks, archives o
 });
 
 test('keeps a new profile readable without links to missing assets or invented stats', () => {
-  const user = profile([repo('empty', { primaryLanguage: null, pushedAt: null })]);
+  const user = profile([repo('empty', { languages: { nodes: [] }, pushedAt: null })]);
   const { readme, languages } = render(template, user);
   assert.match(readme, /@luna/);
   assert.doesNotMatch(readme, /null|undefined|NaN|languages\.svg/);
@@ -57,15 +61,58 @@ test('keeps a new profile readable without links to missing assets or invented s
 });
 
 test('treats public text as text, never as markup or an unsafe contact URL', () => {
-  const user = profile([repo('demo', { description: '</details>\n![x](bad)', primaryLanguage: { name: 'A&B' } })]);
+  const user = profile([repo('demo', { description: '</details>\n![x](bad)', languages: { nodes: [{ name: 'A&B' }] } })]);
   user.name = 'Jo <K>';
   user.bio = '<img src="x"> **oops**';
   user.websiteUrl = 'javascript:alert(1)';
-  const { readme, languages } = render(template, user);
+  const { readme, languages, cards } = render(template, user);
   assert.doesNotMatch(readme, /<K>|<img src="x"|!\[x\]|\*\*oops\*\*|javascript:/);
+  assert.doesNotMatch(cards[0], /<\/details>|!\[x\]/);
   assert.match(languages, /A&amp;B/);
   user.websiteUrl = 'https://example.org/a?x=1&y=2';
   assert.match(render(template, user).readme, /https:\/\/example.org\/a\?x=1&amp;y=2/);
+});
+
+test('counts secondary languages and refreshes animated cards without losing custom copy', () => {
+  const user = profile([repo('app'), repo('api')]);
+  const custom = '<p>My personal introduction</p>\n' + template;
+  const first = render(custom, user);
+  user.repositories.nodes[0].languages.nodes.push({ name: 'Python' });
+  const next = render(first.readme, user);
+  assert.match(next.readme, /Ruby: 2, Python: 1/);
+  assert.match(next.readme, /My personal introduction/);
+  assert.notEqual(first.languages, next.languages);
+  assert.match(next.cards[0], /Python/);
+  for (const image of [next.languages, next.snake, ...next.cards]) {
+    assert.match(image, /prefers-color-scheme/);
+    assert.match(image, /prefers-reduced-motion/);
+    assert.match(image, /infinite/);
+  }
+  for (const file of ['languages', 'snake']) {
+    assert.ok(next.readme.includes(`<a name="${file}"><img src="./assets/${file}.svg"`));
+  }
+});
+
+test('shows the same skills in the marquee and readable stack, even without repository languages', () => {
+  const { readme, marquee } = render(template, profile());
+  assert.match(readme, /src="\.\/assets\/tech-marquee\.svg"/);
+  const listed = [...readme.matchAll(/^- \*\*.+?:\*\* (.+)$/gm)].flatMap(match => match[1].split(' · '));
+  const animated = [...marquee.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(match => match[1]);
+  assert.ok(listed.includes('LangChain') && listed.includes('GitHub Actions'));
+  assert.deepEqual(animated.sort(), listed.sort());
+  assert.equal(new Set(listed).size, listed.length);
+  assert.match(marquee, /prefers-reduced-motion/);
+  assert.match(marquee, /prefers-color-scheme/);
+});
+
+test('keeps repository counts in Missions rather than the personal introduction', () => {
+  const user = profile([repo('demo')]);
+  user.bio = 'I build cloud data pipelines.';
+  const { readme } = render(template, user);
+  const [intro, missions] = readme.split('<!-- missions:start -->');
+  assert.match(intro, /cloud data pipelines/);
+  assert.doesNotMatch(intro, /public project|tab=repositories/);
+  assert.match(missions, /1 public project/);
 });
 
 test('surfaces distinct project topics and public HTTPS social links', () => {
@@ -75,6 +122,16 @@ test('surfaces distinct project topics and public HTTPS social links', () => {
   const { readme } = render(template, user);
   assert.equal(readme.match(/github\.com\/topics\/web-components/g)?.length, 1);
   assert.match(readme, /https:\/\/www.example.org\/luna">example.org/);
+});
+
+test('contact buttons have separate accessible labels and respect motion and color preferences', () => {
+  for (const [label, index] of [['LinkedIn', 0], ['Email', 2]]) {
+    const svg = contactButton(label, index);
+    assert.ok(svg.includes(`<title>${label}</title>`));
+    assert.match(svg, /prefers-reduced-motion/);
+    assert.match(svg, /prefers-color-scheme/);
+    assert.match(svg, /animation:signal/);
+  }
 });
 
 test('limits activity totals to 31 days but computes the streak across the whole calendar', () => {

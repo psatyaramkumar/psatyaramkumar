@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 96" width="136" height="96">
   <title>Connect</title>
   <style>
+    @media(prefers-color-scheme:light){rect{fill:#fff2dd}text{fill:#794100}svg>path{stroke:#c56600}}
     @media(prefers-reduced-motion:no-preference){
       .signal{transform-origin:68px 34px;animation:pulse 3s ease-out infinite}
       @keyframes pulse{from{transform:scale(.65)}to{transform:scale(1.2);opacity:0}}

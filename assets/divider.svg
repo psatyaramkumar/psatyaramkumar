@@ -7,6 +7,7 @@
   .fl{animation:fl .18s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:right center}
   @keyframes fl{from{transform:scaleX(.7)}to{transform:scaleX(1.15)}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.fly{transform:translateX(500px)}}
+  @media(prefers-color-scheme:light){.tw{fill:#7650c6}.fly path:nth-child(2){fill:#3e4687}}
 </style>
 <line x1="0" y1="24" x2="1000" y2="24" stroke="url(#ln)" stroke-width="2"/>
 <line x1="0" y1="24" x2="1000" y2="24" stroke="#fff" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 12"/>
