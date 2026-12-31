@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 518" width="384" height="518">
+<title>Language activity · Public projects per language</title>
+<style>
+  svg{--sky:#0b1030;--ink:#f6f8ff;--muted:#c6cfef;--accent:#73ecff;--track:#283158;--fog:#794fed}
+  @media(prefers-color-scheme:light){
+    svg{--sky:#f1f5ff;--ink:#111c46;--muted:#36456e;--accent:#00647d;--track:#cdd8f1;--fog:#997bff}
+  }
+  text{font-family:'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+  .label{font-family:monospace;letter-spacing:1px;fill:var(--accent);font-weight:bold}
+  .muted{fill:var(--muted)}
+  .stars{animation:shimmer 4s ease-in-out infinite alternate}
+  .nebula{animation:drift 12s ease-in-out infinite alternate}
+  @keyframes shimmer{from{opacity:.28}to{opacity:.8}}
+  @keyframes drift{to{transform:translate(-12%,8%)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+  <radialGradient id="cloud">
+    <stop stop-color="var(--fog)" stop-opacity=".27"/>
+    <stop offset="1" stop-color="var(--fog)" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="stars" width="131" height="79" patternUnits="userSpaceOnUse">
+    <g fill="var(--accent)">
+      <circle cx="12" cy="11" r=".8"/><circle cx="52" cy="67" r=".9"/>
+      <circle cx="70" cy="34" r=".6"/><circle cx="113" cy="22" r="1"/>
+      <path d="M98 51l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+    </g>
+  </pattern>
+  <clipPath id="frame"><rect width="384" height="518" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="100%" height="100%" fill="var(--sky)"/>
+  <ellipse class="nebula" cx="87%" cy="33%" rx="57%" ry="90%" fill="url(#cloud)"/>
+  <rect class="stars" width="100%" height="100%" fill="url(#stars)"/>
+  <style>
+  svg{--tone0:#73ecff;--tone1:#ceb0ff;--tone2:#ff9bc9;--tone3:#ffda87}
+  @media(prefers-color-scheme:light){svg{--tone0:#00647d;--tone1:#5833ab;--tone2:#a81c60;--tone3:#8a4900}}
+  .glyph{font-family:monospace;animation:lift 7s ease-in-out infinite}
+  @keyframes lift{0%,14%,100%{transform:translateY(0)}7%{transform:translateY(-3px);fill:var(--accent)}}
+  .moon{animation:rise 12s ease-in-out infinite alternate}
+  .orbit{animation:focus 1.2s ease-out backwards}
+  .meteor{animation:fly 9s linear infinite;opacity:0}
+  .ridge{animation:parallax 18s ease-in-out infinite alternate}
+  @keyframes rise{to{transform:translateY(-10px)}}
+  @keyframes focus{from{stroke-dasharray:0 100}}
+  @keyframes fly{5%{opacity:1}24%,100%{transform:translate(-230px,98px);opacity:0}}
+  @keyframes parallax{to{transform:translateX(-38px)}}
+</style>
+<defs>
+  <linearGradient id="dusk" x2="0" y2="1">
+    <stop stop-color="#100e37"/><stop offset=".45" stop-color="#393182"/><stop offset=".8" stop-color="#b564ad"/><stop offset="1" stop-color="#ffbf8c"/>
+  </linearGradient>
+  <radialGradient id="lunar" cx=".25" cy=".2" r=".84">
+    <stop stop-color="#ffefb8"/><stop offset=".56" stop-color="#ff9e96"/><stop offset="1" stop-color="#762a92"/>
+  </radialGradient>
+  <linearGradient id="tail"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="100%" height="148" fill="url(#dusk)"/>
+<rect class="stars" width="100%" height="144" fill="url(#stars)" style="--accent:white"/>
+<path class="meteor" d="M300 1l84-36" stroke="url(#tail)" stroke-width="2"/>
+<g transform="translate(316 70) scale(0.72)">
+  <g class="moon">
+    <circle r="58" fill="#ffbbca" opacity=".1"/>
+    <circle r="44" fill="url(#lunar)"/>
+    <g transform="rotate(-18)" stroke="#ffe6ce" fill="none">
+      <path d="M-44-10C-186 26 186 26 44-10" stroke-width="4"/>
+      <path d="M-70-5C-164 30 164 30 70-5"/>
+    </g>
+  </g>
+</g>
+<g transform="scale(0.5333333333333333 1)">
+  <path class="ridge" fill="#694889" d="M0 116 74 93 136 117 230 94 265 109 376 78 448 119 520 99 611 121 699 79 770 106V150H0Z"/>
+  <path fill="#332960" d="M0 102 90 127 160 110 219 123 296 102 343 117 388 106 480 135 563 112 620 123 720 92V151H0Z"/>
+  <path fill="#141838" d="M0 117 107 142 190 128 268 138 370 124 437 132 530 141 644 121 720 111V156H0Z"/>
+</g>
+<g transform="translate(327 124)" fill="#141838">
+  <path d="M-19 9V-4a19 19 0 0 1 38 0V9Z"/>
+  <path d="M-14-13l-16-11" stroke="#141838" stroke-width="7"/>
+  <path d="M-35-21l7-9" stroke="#141838" stroke-width="4"/>
+  <path d="M-15-5H15" stroke="#ffa583" stroke-width="2" stroke-dasharray="3 4"/>
+</g>
+<g style="--ink:white;--accent:#8af3ff">
+  <g font-size="28" font-weight="700" text-anchor="middle">
+    <text class="glyph" x="36" y="61" style="animation-delay:0ms">L</text>
+    <text class="glyph" x="57" y="61" style="animation-delay:85ms">A</text>
+    <text class="glyph" x="78" y="61" style="animation-delay:170ms">N</text>
+    <text class="glyph" x="99" y="61" style="animation-delay:255ms">G</text>
+    <text class="glyph" x="120" y="61" style="animation-delay:340ms">U</text>
+    <text class="glyph" x="141" y="61" style="animation-delay:425ms">A</text>
+    <text class="glyph" x="162" y="61" style="animation-delay:510ms">G</text>
+    <text class="glyph" x="183" y="61" style="animation-delay:595ms">E</text>
+    <text class="glyph" x="204" y="61" style="animation-delay:680ms">S</text>
+  </g>
+  <text x="26" y="88" font-size="16">Public projects per language</text>
+</g>
+<g transform="translate(44 190)">
+    <title>HTML · 14 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone0)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="100 100" style="animation-delay:0ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">14</text>
+    <text x="30" y="6" font-size="17" font-weight="600">HTML</text>
+  </g>
+<g transform="translate(224 190)">
+    <title>C · 8 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone1)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="57.142857142857146 100" style="animation-delay:70ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">8</text>
+    <text x="30" y="6" font-size="17" font-weight="600">C</text>
+  </g>
+<g transform="translate(44 248)">
+    <title>C++ · 8 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone2)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="57.142857142857146 100" style="animation-delay:140ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">8</text>
+    <text x="30" y="6" font-size="17" font-weight="600">C++</text>
+  </g>
+<g transform="translate(224 248)">
+    <title>CMake · 8 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone3)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="57.142857142857146 100" style="animation-delay:210ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">8</text>
+    <text x="30" y="6" font-size="17" font-weight="600">CMake</text>
+  </g>
+<g transform="translate(44 306)">
+    <title>Dart · 8 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone0)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="57.142857142857146 100" style="animation-delay:280ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">8</text>
+    <text x="30" y="6" font-size="17" font-weight="600">Dart</text>
+  </g>
+<g transform="translate(224 306)">
+    <title>Kotlin · 8 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone1)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="57.142857142857146 100" style="animation-delay:350ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">8</text>
+    <text x="30" y="6" font-size="17" font-weight="600">Kotlin</text>
+  </g>
+<g transform="translate(44 364)">
+    <title>Objective-C · 8 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone2)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="57.142857142857146 100" style="animation-delay:420ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">8</text>
+    <text x="30" y="6" font-size="17" font-weight="600">Objective-C</text>
+  </g>
+<g transform="translate(224 364)">
+    <title>Swift · 8 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone3)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="57.142857142857146 100" style="animation-delay:490ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">8</text>
+    <text x="30" y="6" font-size="17" font-weight="600">Swift</text>
+  </g>
+<g transform="translate(44 422)">
+    <title>CSS · 2 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone0)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="14.285714285714286 100" style="animation-delay:560ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">2</text>
+    <text x="30" y="6" font-size="17" font-weight="600">CSS</text>
+  </g>
+<g transform="translate(224 422)">
+    <title>JavaScript · 2 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone1)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="14.285714285714286 100" style="animation-delay:630ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">2</text>
+    <text x="30" y="6" font-size="17" font-weight="600">JavaScript</text>
+  </g>
+<g transform="translate(134 480)">
+    <title>Python · 2 projects</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone2)" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="14.285714285714286 100" style="animation-delay:700ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">2</text>
+    <text x="30" y="6" font-size="17" font-weight="600">Python</text>
+  </g>
+</g>
+<rect x=".5" y=".5" width="383" height="517" rx="16" fill="none" stroke="var(--accent)" opacity=".28"/>
+</svg>

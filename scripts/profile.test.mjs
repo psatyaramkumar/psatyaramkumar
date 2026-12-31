@@ -88,15 +88,33 @@ test('counts secondary languages and refreshes animated cards without losing cus
     assert.match(image, /prefers-reduced-motion/);
     assert.match(image, /infinite/);
   }
-  for (const file of ['languages', 'snake']) {
-    assert.ok(next.readme.includes(`<a name="${file}"><img src="./assets/${file}.svg"`));
+  assert.match(next.readme, /<a name="languages"><picture>/);
+  assert.match(next.readme, /<a name="snake"><img src="\.\/assets\/snake\.svg"/);
+});
+
+test('the landscape and compact sky show the same ranked language counts and update together', () => {
+  const names = ['JavaScript', 'C++', 'A&B', 'Dart', 'Rust', 'Java', 'SQL', 'Swift', 'Python', 'C'];
+  const user = profile([repo('web', { languages: { nodes: names.map(name => ({ name })) } }),
+    repo('app'), repo('other')]);
+  const first = render(template, user);
+  assert.match(first.readme, /<source media="\(max-width: \d+px\)" srcset="\.\/assets\/languages-compact\.svg"/);
+  for (const scene of [first.languages, first.compactLanguages]) {
+    const labels = [...scene.matchAll(/<title>([^<]+) · (\d+) projects?<\/title>/g)];
+    assert.equal(labels.length, 11);
+    assert.deepEqual(labels[0].slice(1), ['Ruby', '2']);
+    assert.ok(labels.some(match => match[1] === 'A&amp;B'));
   }
+  user.repositories.nodes = [];
+  const empty = render(first.readme, user);
+  assert.equal(empty.compactLanguages, null);
+  assert.doesNotMatch(empty.readme, /languages-compact\.svg/);
 });
 
 test('shows the same skills in the marquee and readable stack, even without repository languages', () => {
   const { readme, marquee } = render(template, profile());
   assert.match(readme, /src="\.\/assets\/tech-marquee\.svg"/);
-  const listed = [...readme.matchAll(/^- \*\*.+?:\*\* (.+)$/gm)].flatMap(match => match[1].split(' · '));
+  const stack = readme.split('<!-- stack:start -->')[1].split('<!-- stack:end -->')[0];
+  const listed = [...stack.matchAll(/<strong>[^<]+<\/strong><br ?\/>([^<]+)<\/p>/g)].flatMap(match => match[1].split(' · '));
   const animated = [...marquee.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(match => match[1]);
   assert.ok(listed.includes('LangChain') && listed.includes('GitHub Actions'));
   assert.deepEqual(animated.sort(), listed.sort());
@@ -113,6 +131,7 @@ test('keeps repository counts in Missions rather than the personal introduction'
   assert.match(intro, /cloud data pipelines/);
   assert.doesNotMatch(intro, /public project|tab=repositories/);
   assert.match(missions, /1 public project/);
+  assert.equal((missions.match(/\?tab=repositories/g) || []).length, 1);
 });
 
 test('surfaces distinct project topics and public HTTPS social links', () => {
@@ -141,9 +160,12 @@ test('limits activity totals to 31 days but computes the streak across the whole
       weekday, contributionCount: 1, date: new Date(Date.UTC(2025, 4, 4 + week * 7 + weekday)).toISOString().slice(0, 10)
     }))
   }));
-  const { readme } = render(template, user);
+  const { readme, snake } = render(template, user);
   assert.match(readme, /31 contributions.*31 active days/);
   assert.match(readme, /35-day longest streak/);
+  assert.match(snake, />31<\/text>\s*<text [^>]*>Contributions<\/text>/);
+  assert.match(snake, />35 days<\/text>\s*<text [^>]*>Best streak<\/text>/);
+  assert.match(snake, /2025-05-04.*2025-06-07/s);
 });
 
 test('follows cursors and fails rather than publishing partial API responses', async () => {

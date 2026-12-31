@@ -7,8 +7,10 @@ export function escape(value) {
 const colors = ['#73ecff', '#ceb0ff', '#ff9bc9', '#ffda87'];
 const daylight = ['#00647d', '#5833ab', '#a81c60', '#8a4900'];
 
-export function galaxy(width, height, title, body, index = 0) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
+export function galaxy(width, height, title, body, index = 0, gutter = 0) {
+  const w = width + 2 * gutter;
+  const h = height + 2 * gutter;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-gutter} ${-gutter} ${w} ${h}" width="${w}" height="${h}">
 <title>${escape(title)}</title>
 <style>
   svg{--sky:#0b1030;--ink:#f6f8ff;--muted:#c6cfef;--accent:${colors[index]};--track:#283158;--fog:#794fed}
@@ -36,7 +38,7 @@ export function galaxy(width, height, title, body, index = 0) {
       <path d="M98 51l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
     </g>
   </pattern>
-  <clipPath id="frame"><rect width="100%" height="100%" rx="16"/></clipPath>
+  <clipPath id="frame"><rect width="${width}" height="${height}" rx="16"/></clipPath>
 </defs>
 <g clip-path="url(#frame)">
   <rect width="100%" height="100%" fill="var(--sky)"/>
@@ -46,6 +48,114 @@ export function galaxy(width, height, title, body, index = 0) {
 </g>
 <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="16" fill="none" stroke="var(--accent)" opacity=".28"/>
 </svg>\n`;
+}
+
+function lettering(title, x, y, size) {
+  return `<g font-size="${size}" font-weight="700" text-anchor="middle">
+    ${[...title].map((char, i) => char === ' ' ? '' :
+      `<text class="glyph" x="${x + i * size * .75}" y="${y}" style="animation-delay:${i * 85}ms">${escape(char)}</text>`).join('\n    ')}
+  </g>`;
+}
+
+const typeMotion = `.glyph{font-family:monospace;animation:lift 7s ease-in-out infinite}
+  @keyframes lift{0%,14%,100%{transform:translateY(0)}7%{transform:translateY(-3px);fill:var(--accent)}}`;
+
+export function sectionHeading(title, index) {
+  const left = 240 - (title.length - 1) * 12;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="64" viewBox="0 0 480 64">
+<title>${escape(title)}</title>
+<style>
+  svg{--accent:${colors[index]};--ink:#ebeeff}
+  @media(prefers-color-scheme:light){svg{--accent:${daylight[index]};--ink:#192453}}
+  text{fill:var(--ink)}
+  ${typeMotion}
+  .light{animation:glide 7s ease-in-out infinite}
+  @keyframes glide{from{transform:translateX(-150px);opacity:0}50%,to{transform:translateX(0);opacity:1}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+  <linearGradient id="rule"><stop stop-color="var(--accent)" stop-opacity="0"/><stop offset="1" stop-color="var(--accent)"/></linearGradient>
+  <g id="wing">
+    <rect x="0" y="38" width="${left - 40}" height="1.5" fill="url(#rule)"/>
+    <g transform="translate(${left - 40} 39)">
+      <path class="light" d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="var(--accent)"/>
+    </g>
+  </g>
+</defs>
+<use href="#wing"/><use href="#wing" transform="translate(480 0) scale(-1 1)"/>
+${lettering(title.toUpperCase(), left, 49, 32)}
+</svg>\n`;
+}
+
+export function languageScene(entries, compact = false) {
+  const width = compact ? 384 : 720;
+  const columns = compact ? 2 : 4;
+  const cell = (width - 24) / columns;
+  const rows = Math.ceil(entries.length / columns);
+  const items = entries.map(([name, count], i) => {
+    const row = Math.floor(i / columns);
+    const inRow = Math.min(columns, entries.length - row * columns);
+    const x = width / 2 + (i % columns - inRow / 2) * cell + 32;
+    const fit = name.length > 11 ? ' textLength="108" lengthAdjust="spacingAndGlyphs"' : '';
+    return `<g transform="translate(${x} ${190 + row * 58})">
+    <title>${escape(name)} · ${count} project${count === 1 ? '' : 's'}</title>
+    <circle r="20" stroke="var(--track)" stroke-width="3" fill="var(--sky)"/>
+    <circle class="orbit" r="20" fill="none" stroke="var(--tone${i % 4})" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" pathLength="100" stroke-dasharray="${100 * count / entries[0][1]} 100" style="animation-delay:${i * 70}ms"/>
+    <text text-anchor="middle" font-size="16" font-weight="700" y="6">${count}</text>
+    <text x="30" y="6" font-size="17" font-weight="600"${fit}>${escape(name)}</text>
+  </g>`;
+  });
+  return galaxy(width, 170 + rows * 58, 'Language activity · Public projects per language', `<style>
+  svg{${colors.map((c, i) => `--tone${i}:${c}`).join(';')}}
+  @media(prefers-color-scheme:light){svg{${daylight.map((c, i) => `--tone${i}:${c}`).join(';')}}}
+  ${typeMotion}
+  .moon{animation:rise 12s ease-in-out infinite alternate}
+  .orbit{animation:focus 1.2s ease-out backwards}
+  .meteor{animation:fly 9s linear infinite;opacity:0}
+  .ridge{animation:parallax 18s ease-in-out infinite alternate}
+  @keyframes rise{to{transform:translateY(-10px)}}
+  @keyframes focus{from{stroke-dasharray:0 100}}
+  @keyframes fly{5%{opacity:1}24%,100%{transform:translate(-230px,98px);opacity:0}}
+  @keyframes parallax{to{transform:translateX(-38px)}}
+</style>
+<defs>
+  <linearGradient id="dusk" x2="0" y2="1">
+    <stop stop-color="#100e37"/><stop offset=".45" stop-color="#393182"/><stop offset=".8" stop-color="#b564ad"/><stop offset="1" stop-color="#ffbf8c"/>
+  </linearGradient>
+  <radialGradient id="lunar" cx=".25" cy=".2" r=".84">
+    <stop stop-color="#ffefb8"/><stop offset=".56" stop-color="#ff9e96"/><stop offset="1" stop-color="#762a92"/>
+  </radialGradient>
+  <linearGradient id="tail"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="100%" height="148" fill="url(#dusk)"/>
+<rect class="stars" width="100%" height="144" fill="url(#stars)" style="--accent:white"/>
+<path class="meteor" d="M${width - 84} 1l84-36" stroke="url(#tail)" stroke-width="2"/>
+<g transform="translate(${width - (compact ? 68 : 138)} 70) scale(${compact ? .72 : 1})">
+  <g class="moon">
+    <circle r="58" fill="#ffbbca" opacity=".1"/>
+    <circle r="44" fill="url(#lunar)"/>
+    <g transform="rotate(-18)" stroke="#ffe6ce" fill="none">
+      <path d="M-44-10C-186 26 186 26 44-10" stroke-width="4"/>
+      <path d="M-70-5C-164 30 164 30 70-5"/>
+    </g>
+  </g>
+</g>
+<g transform="scale(${width / 720} 1)">
+  <path class="ridge" fill="#694889" d="M0 116 74 93 136 117 230 94 265 109 376 78 448 119 520 99 611 121 699 79 770 106V150H0Z"/>
+  <path fill="#332960" d="M0 102 90 127 160 110 219 123 296 102 343 117 388 106 480 135 563 112 620 123 720 92V151H0Z"/>
+  <path fill="#141838" d="M0 117 107 142 190 128 268 138 370 124 437 132 530 141 644 121 720 111V156H0Z"/>
+</g>
+<g transform="translate(${width - 57} 124)" fill="#141838">
+  <path d="M-19 9V-4a19 19 0 0 1 38 0V9Z"/>
+  <path d="M-14-13l-16-11" stroke="#141838" stroke-width="7"/>
+  <path d="M-35-21l7-9" stroke="#141838" stroke-width="4"/>
+  <path d="M-15-5H15" stroke="#ffa583" stroke-width="2" stroke-dasharray="3 4"/>
+</g>
+<g style="--ink:white;--accent:#8af3ff">
+  ${lettering('LANGUAGES', 36, 61, 28)}
+  <text x="26" y="88" font-size="16">Public projects per language</text>
+</g>
+${items.join('\n')}`);
 }
 
 export function techMarquee(skills) {
@@ -103,7 +213,7 @@ export function projectCard(repo, index) {
   <text x="20" y="93" class="muted" font-size="14">${compact(subtitle, 36)}</text>
   <path d="M20 111H324" stroke="var(--accent)" opacity=".28"/>
   <text x="20" y="141" class="label" font-size="13">VIEW CODE &#8599;</text>
-  <text x="324" y="141" class="muted" font-size="13" text-anchor="end">${status}</text>`, index);
+  <text x="324" y="141" class="muted" font-size="13" text-anchor="end">${status}</text>`, index, 6);
 }
 
 export function contactButton(label, index) {
@@ -119,5 +229,5 @@ export function contactButton(label, index) {
     ${icon}
   </g>
   <text x="68" y="39" font-weight="700" font-size="20">${label}</text>
-  <path d="M178 39l14-14m-12 0h12v12" stroke="var(--accent)" stroke-width="2" fill="none"/>`, index);
+  <path d="M178 39l14-14m-12 0h12v12" stroke="var(--accent)" stroke-width="2" fill="none"/>`, index, 6);
 }

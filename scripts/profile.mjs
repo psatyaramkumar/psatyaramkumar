@@ -1,5 +1,7 @@
 import { readFile, rm, writeFile } from 'node:fs/promises';
-import { contactButton, escape, galaxy, projectCard, techMarquee } from './artwork.mjs';
+import { contactButton, escape, galaxy, languageScene, projectCard, sectionHeading, techMarquee } from './artwork.mjs';
+
+const headings = ['Missions', 'Stack', 'Activity', 'Connect'];
 
 const skills = {
   'Agentic AI': ['LangChain', 'LangGraph', 'LangSmith'],
@@ -74,7 +76,7 @@ function contacts(user, url) {
 
 function missionLink(repo, url, index) {
   const alt = [repo.name, repo.description, repo.languages.nodes[0]?.name].filter(Boolean).join(' - ');
-  return `<a href="${url}/${encodeURIComponent(repo.name)}"><img src="./assets/mission-${index + 1}.svg" width="344" alt="${escape(alt)}" /></a>`;
+  return `<a href="${url}/${encodeURIComponent(repo.name)}"><img src="./assets/mission-${index + 1}.svg" width="356" alt="${escape(alt)}" /></a>`;
 }
 
 function languagePanel(repos) {
@@ -82,43 +84,44 @@ function languagePanel(repos) {
   for (const { languages } of repos) {
     for (const { name } of languages.nodes) counts.set(name, (counts.get(name) || 0) + 1);
   }
-  if (!counts.size) return { languages: null, stack: 'No languages reported by GitHub yet.' };
+  if (!counts.size) return { languages: null, compactLanguages: null, stack: '<p align="center">No languages reported by GitHub yet.</p>' };
   const top = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12);
-  const rows = top.map(([name, total], i) => {
-    const width = Math.max(2, Math.round(222 * total / top[0][1]));
-    const fit = name.length > 13 ? ' textLength="177" lengthAdjust="spacingAndGlyphs"' : '';
-    return `<g transform="translate(20 ${i * 36 + 34})">
-  <text${fit}>${escape(name)}</text>
-  <rect x="182" y="-11" width="222" height="8" rx="4" fill="var(--track)"/>
-  <rect x="182" y="-11" width="${width}" height="8" rx="4" fill="url(#fuel)"/>
-  <circle class="comet" cx="182" cy="-7" r="4" fill="var(--ink)" style="--distance:${width}px;animation-delay:-${i * 370}ms"/>
-  <text x="470" text-anchor="end" class="label">${total}</text>
-</g>`;
-  });
   const summary = top.map(([name, total]) => `${name}: ${total}`).join(', ');
-  const languages = galaxy(512, rows.length * 36 + 20, `Projects by language: ${summary}`, `<style>
-  .comet{opacity:0;animation:scan 4s ease-in-out infinite}
-  @keyframes scan{
-    0%{transform:translateX(0)}
-    15%,70%{opacity:1}
-    85%,100%{transform:translateX(var(--distance));opacity:0}
-  }
-</style>
-<defs>
-  <linearGradient id="fuel">
-    <stop stop-color="var(--accent)"/><stop offset="1" stop-color="#9372ef"/>
-  </linearGradient>
-</defs>
-<g font-size="19" font-weight="600">
-${rows.join('\n')}
-</g>`);
   return {
-    languages,
-    stack: `Public projects using each language, including secondary languages. Updated daily.\n\n<p align="center"><a name="languages"><img src="./assets/languages.svg" width="600" alt="${escape(summary)}" /></a></p>`
+    languages: languageScene(top),
+    compactLanguages: languageScene(top, true),
+    stack: `<p align="center"><a name="languages"><picture>
+  <source media="(max-width: 959px)" srcset="./assets/languages-compact.svg" />
+  <img src="./assets/languages.svg" alt="Public projects per language: ${escape(summary)}" />
+</picture></a></p>`
   };
 }
 
-function snakeGraph(weeks) {
+function activityPanel(weeks) {
+  const days = weeks.flatMap(week => week.contributionDays);
+  if (!days.length) throw new Error('GitHub returned an empty calendar');
+  let streak = 0;
+  let longest = 0;
+  for (const day of days) {
+    streak = day.contributionCount ? streak + 1 : 0;
+    longest = Math.max(longest, streak);
+  }
+  const recent = days.slice(-31);
+  const total = recent.reduce((sum, day) => sum + day.contributionCount, 0);
+  const active = recent.filter(day => day.contributionCount > 0).length;
+  const period = `Last ${recent.length} days`;
+  const start = days[0].date;
+  const end = days.at(-1).date;
+  const summary = `${period}: ${count(total, 'contribution')}, ${count(active, 'active day')}. ${start} to ${end}: ${longest}-day longest streak.`;
+  const metrics = [
+    [total, 'Contributions', period],
+    [active, 'Active days', period],
+    [count(longest, 'day'), 'Best streak', 'Full calendar']
+  ].map(([value, label, range], i) => `<g transform="translate(${96 + i * 176} 0)">
+    <text class="label" font-size="30" y="41">${value}</text>
+    <text font-size="18" font-weight="600" y="66">${label}</text>
+    <text class="muted" font-size="15" y="87">${range}</text>
+  </g>`);
   const width = weeks.length * 16 + 24;
   const cells = weeks.flatMap(({ contributionDays }, column) => contributionDays.map(day => {
     const n = day.contributionCount;
@@ -131,7 +134,7 @@ function snakeGraph(weeks) {
     path += `H${row % 2 ? 20 : width - 20}`;
     if (row < 6) path += 'v16';
   }
-  return galaxy(width, 136, 'Contribution snake: each square represents one day', `<style>
+  const snake = galaxy(544, 224, summary, `<style>
   .moving{display:none}
   @media(prefers-color-scheme:light){.body{stroke:#b01665}.head{stroke:#342079}}
   @media(prefers-reduced-motion:no-preference){
@@ -141,6 +144,9 @@ function snakeGraph(weeks) {
     @keyframes eat{0%{stroke-dashoffset:100}95%,100%{stroke-dashoffset:0}}
   }
 </style>
+<path d="M184 24v60M360 24v60M124 200h296" stroke="var(--accent)" stroke-dasharray="2 5" opacity=".46"/>
+<g text-anchor="middle">${metrics.join('\n')}</g>
+<svg x="12" y="100" width="520" height="82" viewBox="0 0 ${width} 136">
 <defs>
   <path id="route" d="${path}" pathLength="100" fill="none"/>
   <mask id="trail">
@@ -154,7 +160,11 @@ ${cells.join('\n')}
 <g stroke-linecap="round" stroke-linejoin="round">
   <use href="#route" class="moving body" style="--start:2px" stroke="#ff88cb" stroke-width="9" stroke-dasharray="2 110"/>
   <use href="#route" class="moving head" style="--start:0.05px" stroke="#fff5d9" stroke-width="12" stroke-dasharray="0.05 110"/>
-</g>`);
+</g>
+</svg>
+<text class="muted" font-size="16" x="20" y="206">${start}</text>
+<text class="muted" font-size="16" x="524" y="206" text-anchor="end">${end}</text>`);
+  return { snake, summary };
 }
 
 export function render(template, user) {
@@ -167,44 +177,33 @@ export function render(template, user) {
   const repos = user.repositories.nodes.filter(repo =>
     !repo.isFork && !repo.isArchived && repo.name.toLowerCase() !== user.login.toLowerCase()
   ).sort((a, b) => rank(a) - rank(b) || (b.pushedAt || '').localeCompare(a.pushedAt || ''));
-  const { languages, stack } = languagePanel(repos);
-  const toolkit = Object.entries(skills).map(([group, tools]) => `- **${group}:** ${tools.join(' · ')}`).join('\n');
+  const { languages, compactLanguages, stack } = languagePanel(repos);
+  const toolkit = Object.entries(skills).map(([group, tools]) =>
+    `<p align="center"><strong>${escape(group)}</strong><br/>${tools.map(escape).join(' · ')}</p>`
+  ).join('\n');
   const featured = repos.slice(0, 4);
   const topics = new Set(repos.flatMap(repo => repo.repositoryTopics.nodes.map(node => node.topic.name)));
   const topicLinks = [...topics].slice(0, 10).map(topic =>
     `<a href="https://github.com/topics/${encodeURIComponent(topic)}">${escape(topic)}</a>`
   );
   const stars = repos.reduce((sum, repo) => sum + repo.stargazerCount, 0);
-  const stats = `<p align="center"><a href="${url}?tab=repositories">${count(repos.length, 'public project')}</a>${stars ? ` &middot; ${count(stars, 'star')}` : ''}${user.followers.totalCount ? ` &middot; <a href="${url}?tab=followers">${count(user.followers.totalCount, 'follower')}</a>` : ''}</p>`;
-  const { weeks } = user.contributionsCollection.contributionCalendar;
-  const days = weeks.flatMap(week => week.contributionDays);
-  if (!days.length) throw new Error('GitHub returned an empty calendar');
-  let streak = 0;
-  let longest = 0;
-  for (const day of days) {
-    streak = day.contributionCount ? streak + 1 : 0;
-    longest = Math.max(longest, streak);
-  }
-  const recent = days.slice(-31);
-  const total = recent.reduce((sum, day) => sum + day.contributionCount, 0);
-  const active = recent.filter(day => day.contributionCount > 0).length;
+  const stats = [
+    `<a href="${url}?tab=repositories">Explore all ${count(repos.length, 'public project')} &#8599;</a>`,
+    stars && count(stars, 'star'),
+    user.followers.totalCount && `<a href="${url}?tab=followers">${count(user.followers.totalCount, 'follower')}</a>`
+  ].filter(Boolean).join(' &nbsp; &middot; &nbsp; ');
+  const { snake, summary } = activityPanel(user.contributionsCollection.contributionCalendar.weeks);
   const sections = {
     intro: user.bio ? `<p align="center">${escape(user.bio)}</p>` : '',
     missions: repos.length
-      ? `${stats}\n\n<p align="center">\n${featured.map((repo, i) => missionLink(repo, url, i)).join('\n')}\n</p>\n\n[All repositories](${url}?tab=repositories)`
-      : `${stats}\n\nNo public projects to feature yet.`,
-    stack: `<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="680" alt="Animated skills listed below" /></a></p>
+      ? `<p align="center">\n${featured.map((repo, i) => missionLink(repo, url, i)).join('\n')}\n</p>\n\n<p align="center">${stats}</p>`
+      : '<p align="center">No public projects to feature yet.</p>',
+    stack: `<p align="center"><a name="toolkit"><img src="./assets/tech-marquee.svg" width="720" alt="Animated skills listed below" /></a></p>
 
 ${toolkit}
 
-### Language activity
-
-${stack}${topicLinks.length ? `\n\n<p>Project topics: ${topicLinks.join(' &middot; ')}</p>` : ''}`,
-    activity: `**Last ${recent.length} days** &middot; ${count(total, 'contribution')} &middot; ${count(active, 'active day')}
-
-<a name="snake"><img src="./assets/snake.svg" width="100%" alt="Contribution calendar from ${days[0].date} to ${days.at(-1).date}. Each square represents one day." /></a>
-
-${days[0].date} to ${days.at(-1).date} &middot; ${longest ? `${longest}-day longest streak` : 'No contributions in this period'}`,
+${stack}${topicLinks.length ? `\n\n<p align="center">Topics &nbsp; ${topicLinks.join(' &middot; ')}</p>` : ''}`,
+    activity: `<p align="center"><a name="snake"><img src="./assets/snake.svg" width="720" alt="${summary}" /></a></p>`,
     connect: `<p align="center">${contacts(user, url)}</p>`
   };
   let readme = template;
@@ -216,7 +215,10 @@ ${days[0].date} to ${days.at(-1).date} &middot; ${longest ? `${longest}-day long
     if (from < 0 || to < from) throw new Error(`Missing or invalid README markers: ${key}`);
     readme = `${readme.slice(0, from + start.length)}\n${value}\n${readme.slice(to)}`;
   }
-  return { readme, languages, marquee: techMarquee(Object.values(skills).flat()), snake: snakeGraph(weeks), cards: featured.map(projectCard) };
+  return {
+    readme, languages, compactLanguages, marquee: techMarquee(Object.values(skills).flat()),
+    snake, cards: featured.map(projectCard)
+  };
 }
 
 export async function publish(user) {
@@ -229,8 +231,13 @@ export async function publish(user) {
   await writeFile('assets/linkedin.svg', contactButton('LinkedIn', 0));
   await writeFile('assets/email.svg', contactButton('Email', 2));
   await writeFile('assets/tech-marquee.svg', output.marquee);
-  if (output.languages) await writeFile('assets/languages.svg', output.languages);
-  else await rm('assets/languages.svg', { force: true });
+  for (const [index, title] of headings.entries()) {
+    await writeFile(`assets/heading-${title.toLowerCase()}.svg`, sectionHeading(title, index));
+  }
+  for (const [name, svg] of [['languages', output.languages], ['languages-compact', output.compactLanguages]]) {
+    if (svg) await writeFile(`assets/${name}.svg`, svg);
+    else await rm(`assets/${name}.svg`, { force: true });
+  }
   await writeFile('assets/snake.svg', output.snake);
   await writeFile('README.md', output.readme);
 }

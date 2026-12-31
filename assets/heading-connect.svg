@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="64" viewBox="0 0 480 64">
+<title>Connect</title>
+<style>
+  svg{--accent:#ffda87;--ink:#ebeeff}
+  @media(prefers-color-scheme:light){svg{--accent:#8a4900;--ink:#192453}}
+  text{fill:var(--ink)}
+  .glyph{font-family:monospace;animation:lift 7s ease-in-out infinite}
+  @keyframes lift{0%,14%,100%{transform:translateY(0)}7%{transform:translateY(-3px);fill:var(--accent)}}
+  .light{animation:glide 7s ease-in-out infinite}
+  @keyframes glide{from{transform:translateX(-150px);opacity:0}50%,to{transform:translateX(0);opacity:1}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+  <linearGradient id="rule"><stop stop-color="var(--accent)" stop-opacity="0"/><stop offset="1" stop-color="var(--accent)"/></linearGradient>
+  <g id="wing">
+    <rect x="0" y="38" width="128" height="1.5" fill="url(#rule)"/>
+    <g transform="translate(128 39)">
+      <path class="light" d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="var(--accent)"/>
+    </g>
+  </g>
+</defs>
+<use href="#wing"/><use href="#wing" transform="translate(480 0) scale(-1 1)"/>
+<g font-size="32" font-weight="700" text-anchor="middle">
+    <text class="glyph" x="168" y="49" style="animation-delay:0ms">C</text>
+    <text class="glyph" x="192" y="49" style="animation-delay:85ms">O</text>
+    <text class="glyph" x="216" y="49" style="animation-delay:170ms">N</text>
+    <text class="glyph" x="240" y="49" style="animation-delay:255ms">N</text>
+    <text class="glyph" x="264" y="49" style="animation-delay:340ms">E</text>
+    <text class="glyph" x="288" y="49" style="animation-delay:425ms">C</text>
+    <text class="glyph" x="312" y="49" style="animation-delay:510ms">T</text>
+  </g>
+</svg>
