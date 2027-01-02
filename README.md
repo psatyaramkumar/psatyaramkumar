@@ -40,7 +40,7 @@
 <h3 align="center"><a name="activity"><img src="./assets/heading-activity.svg" width="520" alt="Activity" /></a></h3>
 
 <!-- activity:start -->
-<p align="center"><a name="snake"><img src="./assets/snake.svg" width="720" alt="Last 31 days: 29 contributions, 3 active days. 2025-12-28 to 2027-01-01: 1-day longest streak." /></a></p>
+<p align="center"><a name="snake"><img src="./assets/snake.svg" width="720" alt="Last 31 days: 29 contributions, 3 active days. 2025-12-28 to 2027-01-02: 1-day longest streak." /></a></p>
 <!-- activity:end -->
 
 <h3 align="center"><a name="connect"><img src="./assets/heading-connect.svg" width="520" alt="Connect" /></a></h3>

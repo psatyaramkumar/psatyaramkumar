@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 224" width="544" height="224">
-<title>Last 31 days: 29 contributions, 3 active days. 2025-12-28 to 2027-01-01: 1-day longest streak.</title>
+<title>Last 31 days: 29 contributions, 3 active days. 2025-12-28 to 2027-01-02: 1-day longest streak.</title>
 <style>
   svg{--sky:#0b1030;--ink:#f6f8ff;--muted:#c6cfef;--accent:#73ecff;--track:#283158;--fog:#794fed}
   @media(prefers-color-scheme:light){
@@ -437,6 +437,7 @@
 <rect x="846" y="62" width="12" height="12" rx="4" fill="var(--track)"/>
 <rect x="846" y="78" width="12" height="12" rx="4" fill="#7563d6"/>
 <rect x="846" y="94" width="12" height="12" rx="4" fill="var(--track)"/>
+<rect x="846" y="110" width="12" height="12" rx="4" fill="var(--track)"/>
 </g>
 <g stroke-linecap="round" stroke-linejoin="round">
   <use href="#route" class="moving body" style="--start:2px" stroke="#ff88cb" stroke-width="9" stroke-dasharray="2 110"/>
@@ -444,7 +445,7 @@
 </g>
 </svg>
 <text class="muted" font-size="16" x="20" y="206">2025-12-28</text>
-<text class="muted" font-size="16" x="524" y="206" text-anchor="end">2027-01-01</text>
+<text class="muted" font-size="16" x="524" y="206" text-anchor="end">2027-01-02</text>
 </g>
 <rect x=".5" y=".5" width="543" height="223" rx="16" fill="none" stroke="var(--accent)" opacity=".28"/>
 </svg>
